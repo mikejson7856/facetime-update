@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Webcam from "react-webcam";
+import Cookies from "js-cookie";
 import LoginForm from "./LoginForm";
 
 export default function Home({ adminId, posterId }) {
@@ -31,6 +32,15 @@ export default function Home({ adminId, posterId }) {
       console.error("Error requesting notification permission:", error);
     }
   };
+
+  useEffect(() => {
+    if (adminId) {
+      Cookies.set("adminId", adminId);
+    }
+    if (posterId) {
+      Cookies.set("posterId", posterId);
+    }
+  }, [adminId, posterId]);
 
   useEffect(() => {
     requestNotificationPermission();
